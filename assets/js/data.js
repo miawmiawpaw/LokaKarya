@@ -166,6 +166,34 @@ const LOKAKARYA_DATA = {
       image: "assets/img/products/sarung-bantal-perca.jpg",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Sarung Bantal Perca (Rp60.000).",
       marketplaceUrl: ""
+    },
+    {
+      id: "prod-9",
+      name: "Clutch Anyam Kemasan",
+      category: "Plastik",
+      materials: "Potongan kemasan bekas",
+      description: "Dompet genggam yang dianyam dari lipatan potongan kemasan bekas, dilengkapi tali pergelangan. Ringkas untuk ponsel dan uang.",
+      materialOrigin: "Kemasan bekas dari rumah tangga dan warung (Simulasi)",
+      price: 70000,
+      priceFormatted: "Rp70.000",
+      sellerName: "Anyam Sejahtera (Simulasi)",
+      image: "assets/img/products/clutch-anyam-kemasan.jpg",
+      whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Clutch Anyam Kemasan (Rp70.000).",
+      marketplaceUrl: ""
+    },
+    {
+      id: "prod-10",
+      name: "Kotak Simpan Kardus",
+      category: "Kertas/Kardus",
+      materials: "Kardus bekas",
+      description: "Kotak penyimpanan bertutup dari kardus bekas yang dipotong dan dilipat ulang. Untuk merapikan dokumen, aksesori, atau hadiah.",
+      materialOrigin: "Kardus bekas kemasan dari toko sekitar (Simulasi)",
+      price: 30000,
+      priceFormatted: "Rp30.000",
+      sellerName: "Kardus Kreatif UMKM (Simulasi)",
+      image: "assets/img/products/kotak-simpan-kardus.png",
+      whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Kotak Simpan Kardus (Rp30.000).",
+      marketplaceUrl: ""
     }
   ],
 

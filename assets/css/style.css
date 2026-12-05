@@ -801,7 +801,8 @@ a {
     border-color: var(--forest)
 }
 
-.btn-check:checked+.chip {
+.btn-check:checked+.chip,
+.directory-toolbar .chip[aria-pressed="true"] {
     background: var(--forest);
     border-color: var(--forest);
     color: #fff
@@ -1901,4 +1902,51 @@ a.product-media {
 .loc-name:focus-visible {
     outline: 3px solid var(--olive);
     outline-offset: 2px
+}
+
+/* ---------- Halaman katalog ---------- */
+.sort-select {
+    width: auto;
+    min-height: 44px;
+    border-color: var(--soft-green);
+    border-radius: var(--r-pill);
+    font-size: .875rem
+}
+
+.cta-setor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: var(--r-xl);
+    background: var(--soft-green)
+}
+
+.cta-setor h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--deep)
+}
+
+/* Kartu produk lebih rapat di HP */
+@media (max-width: 575.98px) {
+    .product-info {
+        padding: 8px 10px 6px
+    }
+
+    .product-info .material {
+        margin-top: 4px
+    }
+
+    .price {
+        padding-top: 6px;
+        margin-bottom: 8px
+    }
+
+    .link-market {
+        margin-top: 0
+    }
 }

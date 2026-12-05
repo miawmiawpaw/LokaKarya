@@ -86,10 +86,12 @@ LokaKarya
 └── Katalog Produk (`katalog.html`)
     ├── Header (menu Katalog Produk aktif)
     ├── Judul halaman
+    ├── Pencarian nama atau bahan, urutan harga
     ├── Filter kategori (Semua, Plastik, Kertas/Kardus, Tekstil/Kain)
-    ├── Jumlah produk dan grid 8 produk simulasi
+    ├── Jumlah produk dan grid 10 produk simulasi
     │   └── Foto, kategori, nama, bahan, harga, Beli via WhatsApp, Lihat Detail Produk
     ├── Muat Lebih Banyak (muncul bila produk lebih dari 8)
+    ├── Banner ajakan setor sampah → `index.html#form-setor`
     └── Footer
 
 LokaKarya

@@ -24,24 +24,6 @@
 
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <!-- Warna filter aktif -->
-    <style>
-        #productFilters .chip[aria-pressed="true"] {
-            background-color: var(--forest) !important;
-            border-color: var(--forest) !important;
-            color: #fff !important;
-        }
-
-        #productFilters .chip[aria-pressed="false"] {
-            background-color: #fff;
-            color: var(--text);
-        }
-
-        #productFilters .chip {
-            cursor: pointer;
-            transition: background-color .2s, color .2s, border-color .2s;
-        }
-    </style>
 </head>
 
 <body>
@@ -126,6 +108,24 @@
                 <div class="directory-panel">
 
                     <div class="directory-toolbar">
+                        <div class="search-field">
+                            <label class="visually-hidden" for="productSearch">Cari produk</label>
+                            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.5-3.5" />
+                            </svg>
+                            <input id="productSearch" type="search" class="form-control"
+                                placeholder="Cari nama produk atau bahan..." autocomplete="off">
+                        </div>
+
+                        <label class="visually-hidden" for="productSort">Urutkan produk</label>
+                        <select id="productSort" class="form-select sort-select">
+                            <option value="">Urutan awal</option>
+                            <option value="termurah">Harga termurah</option>
+                            <option value="termahal">Harga termahal</option>
+                        </select>
+
                         <fieldset class="chip-group" id="productFilters">
                             <legend class="visually-hidden">Filter kategori produk</legend>
                         </fieldset>
@@ -147,6 +147,11 @@
                     <p id="productStatus" class="visually-hidden"
                         role="status" aria-live="polite"></p>
 
+                </div>
+
+                <div class="cta-setor">
+                    <h2>Punya sampah yang masih bernilai?</h2>
+                    <a class="btn btn-primary" href="index.html#form-setor">Mulai setor sampah</a>
                 </div>
             </div>
         </section>

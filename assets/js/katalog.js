@@ -8,6 +8,8 @@ const PRODUK_PER_MUAT = 8;
 
 let kategoriAktif = 'Semua';
 let jumlahTampil = PRODUK_PER_MUAT;
+let kataCari = '';
+let urutan = '';
 
 document.addEventListener('DOMContentLoaded', function () {
   const wadahFilter = document.getElementById('productFilters');
@@ -33,6 +35,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  document.getElementById('productSearch').addEventListener('input', function (event) {
+    kataCari = event.target.value.trim().toLowerCase();
+    jumlahTampil = PRODUK_PER_MUAT;
+    tampilkanProduk();
+  });
+
+  document.getElementById('productSort').addEventListener('change', function (event) {
+    urutan = event.target.value;
+    tampilkanProduk();
+  });
+
   document.getElementById('loadMore').addEventListener('click', function () {
     jumlahTampil += PRODUK_PER_MUAT;
     tampilkanProduk();
@@ -41,6 +54,28 @@ document.addEventListener('DOMContentLoaded', function () {
   tampilkanProduk();
 });
 
+// Produk sesuai kategori, kata pencarian, dan urutan harga
+function daftarProduk() {
+  const sekategori = saringProduk(kategoriAktif);
+  const hasil = [];
+  for (let i = 0; i < sekategori.length; i++) {
+    const p = sekategori[i];
+    if ((p.name + ' ' + p.materials).toLowerCase().includes(kataCari)) {
+      hasil.push(p);
+    }
+  }
+
+  if (urutan !== '') {
+    hasil.sort(function (a, b) {
+      if (urutan === 'termurah') {
+        return a.price - b.price;
+      }
+      return b.price - a.price;
+    });
+  }
+  return hasil;
+}
+
 // Tandai filter aktif, lalu tampilkan produknya
 function tampilkanProduk() {
   const semuaChip = document.querySelectorAll('#productFilters .chip');
@@ -48,7 +83,7 @@ function tampilkanProduk() {
     semuaChip[i].setAttribute('aria-pressed', semuaChip[i].dataset.category === kategoriAktif);
   }
 
-  const daftar = saringProduk(kategoriAktif);
+  const daftar = daftarProduk();
   const banyak = Math.min(jumlahTampil, daftar.length);
 
   let html = '';
@@ -56,7 +91,7 @@ function tampilkanProduk() {
     html += buatKartuKatalog(daftar[i]);
   }
   if (daftar.length === 0) {
-    html = '<div class="col-12"><div class="empty-state"><p>Belum ada produk pada kategori ini.</p></div></div>';
+    html = '<div class="col-12"><div class="empty-state"><p>Produk tidak ditemukan. Coba kata atau kategori lain.</p></div></div>';
   }
   document.getElementById('products').innerHTML = html;
 
