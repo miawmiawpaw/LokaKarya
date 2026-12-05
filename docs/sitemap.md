@@ -23,7 +23,8 @@ LokaKarya
     │   ├── Lokasi Bank Sampah → `lokasi.html`
     │   ├── Setor Sampah → `#form-setor`
     │   ├── Kontak → `#kontak`
-    │   └── CTA Setor Sampah → `#form-setor`
+    │   ├── CTA Setor Sampah → `#form-setor`
+    │   └── Menu penuh mulai 992 px; di bawahnya hamburger (tutup dengan Esc atau ketuk luar)
     │
     ├── Beranda (`#beranda`)
     │   ├── Label "Langkah kecil, dampak besar"
@@ -91,6 +92,7 @@ LokaKarya
     ├── Jumlah produk dan grid 10 produk simulasi
     │   └── Foto, kategori, nama, bahan, harga, Beli via WhatsApp, Lihat Detail Produk
     ├── Muat Lebih Banyak (muncul bila produk lebih dari 8)
+    ├── Empty state + tombol hapus pencarian & filter
     ├── Banner ajakan setor sampah → `index.html#form-setor`
     └── Footer
 
@@ -115,7 +117,7 @@ LokaKarya
     ├── Bahan, asal material ("Informasi belum tersedia" bila kosong), penjual
     ├── Beli via WhatsApp → kanal eksternal simulasi
     ├── Cari di Tokopedia → toko penjual (tersembunyi: belum ada tautan toko)
-    ├── Produk Lainnya (4 produk, kategori yang sama didahulukan)
+    ├── Produk Lainnya (4 produk, kategori yang sama didahulukan; kartu sama dengan katalog)
     ├── Pesan "Produk tidak ditemukan" bila id salah/kosong
     └── Footer
 ```
@@ -167,6 +169,7 @@ assets/js/main.js
     ├── render cuplikan 4 produk
     ├── render cuplikan lokasi
     ├── filter destination by waste type
+    ├── kirim isian form lewat WhatsApp
     ├── validate deposit form
     └── mark active nav section
             ↓
@@ -186,7 +189,11 @@ assets/js/produk.js
 produk.html
 ```
 
-`assets/js/katalog.js` menyaring dan menampilkan produk di `katalog.html`; `assets/js/kartu.js` membuat kartu produknya.
+`assets/js/katalog.js` mencari, mengurutkan, menyaring, dan menampilkan produk di `katalog.html`.
+
+`assets/js/kartu.js` membuat kartu produk untuk `index.html`, `katalog.html`, dan `produk.html`.
+
+`assets/js/navbar.js` dipakai semua halaman: navbar mengecil saat di-scroll dan menu HP bisa ditutup.
 
 `assets/js/lokasi.js` membaca `dropPoints` dari `data.js` untuk mengisi daftar, pin, dan kartu info di `lokasi.html`.
 
@@ -218,13 +225,6 @@ LokaKarya — Rencana Produk
 │   └── Peta interaktif
 ├── Form Setor Sampah
 │   └── Status pengajuan
-├── Autentikasi
-│   ├── Login
-│   └── Registrasi
-├── Area Pengguna
-│   ├── Profil
-│   ├── Riwayat pengajuan
-│   └── Status pengajuan
 ├── Area UMKM
 │   └── Manajemen produk
 └── Area Admin
@@ -237,7 +237,6 @@ Fase berikutnya **tidak otomatis berarti** checkout, pembayaran, atau transaksi 
 
 ## Halaman dan Fitur yang Belum Tersedia
 
-- Halaman login dan registrasi.
 - Dashboard UMKM.
 - Dashboard admin.
 - Checkout dan pembayaran.

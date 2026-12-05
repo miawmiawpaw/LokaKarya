@@ -14,7 +14,7 @@ Proyek ini mendukung tujuan Sustainable Development Goals (SDGs), yaitu:
 - **SDG 8 – Decent Work and Economic Growth:** Mendukung perkembangan UMKM lokal melalui pengenalan dan promosi produk kerajinan daur ulang.
 - **SDG 12 – Responsible Consumption and Production:** Mendorong konsumsi dan produksi yang bertanggung jawab melalui pemanfaatan kembali bahan bekas.
 
-Website ini merupakan implementasi Phase 1 dan terdiri dari tiga halaman: beranda, detail produk, dan lokasi bank sampah. Semua produk, harga, alamat, jam operasional, kontak, dan tautan merupakan data simulasi untuk keperluan praktikum.
+Website ini merupakan implementasi Phase 1 dan terdiri dari empat halaman: beranda, katalog produk, detail produk, dan lokasi bank sampah. Semua produk, harga, alamat, jam operasional, kontak, dan tautan merupakan data simulasi untuk keperluan praktikum.
 
 ## Tujuan Proyek
 
@@ -88,11 +88,11 @@ LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScr
 - CSS3 dengan custom properties dan responsive layout
 - Bootstrap 5 CDN untuk grid dan navbar
 - Vanilla JavaScript untuk rendering data dan interaksi
-- Aset SVG/JPG hasil ekspor Figma, foto produk, dan foto latar dari Unsplash
+- Aset SVG/WebP/JPG: ekspor Figma, foto produk, dan foto latar dari Unsplash
 
 ## Fitur
 
-- Navbar melayang yang mengecil dan agak transparan saat di-scroll, dengan penanda menu aktif; di mobile menu hamburger tampil melayang di atas konten.
+- Navbar melayang yang mengecil dan agak transparan saat di-scroll, dengan penanda menu aktif; menu penuh mulai 992 px, di bawahnya menu hamburger melayang di atas konten dan bisa ditutup dengan Esc atau ketuk di luar.
 - Hero dengan carousel 4 produk daur ulang pilihan yang berganti otomatis (berhenti saat disorot kursor, bisa digeser, dan dikendalikan dengan panah/titik).
 - Benefit cards.
 - Cuplikan 4 produk di beranda dan halaman katalog (`katalog.html`) berisi 10 produk simulasi dengan pencarian, urutan harga, filter kategori, Muat Lebih Banyak, tombol Beli via WhatsApp, dan tautan Lihat Detail Produk.
@@ -140,13 +140,13 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 - `assets/css/style.css` — design tokens, layout, komponen, dan responsive rules.
 - `assets/js/data.js` — data produk, manfaat, lokasi, dan konfigurasi kontak.
 - `katalog.html` — halaman katalog produk.
-- `assets/js/kartu.js` — kartu produk yang dipakai beranda dan katalog.
+- `assets/js/kartu.js` — kartu produk yang dipakai beranda, katalog, dan detail produk.
 - `assets/js/katalog.js` — filter dan daftar produk di halaman katalog.
 - `assets/js/main.js` — rendering dan interaksi Vanilla JavaScript untuk landing page.
 - `assets/js/produk.js` — mengisi halaman detail produk dari `data.js`.
 - `lokasi.html` — halaman direktori bank sampah.
 - `assets/js/lokasi.js` — pencarian, filter, dan peta di halaman lokasi.
-- `assets/js/navbar.js` — navbar mengecil dan agak transparan saat halaman di-scroll.
+- `assets/js/navbar.js` — navbar mengecil dan agak transparan saat di-scroll, serta menutup menu HP.
 - `assets/img/` — aset visual lokal: ekspor Figma, foto produk, dan foto latar.
 - `docs/` — sitemap, flowchart, dan gambar desain.
 
