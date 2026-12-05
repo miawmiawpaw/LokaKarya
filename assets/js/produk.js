@@ -91,14 +91,6 @@ function tampilkanDetail(produk) {
   // Tombol beli via WhatsApp
   document.getElementById('detailWa').href = buatLinkWhatsApp(produk.whatsappText);
 
-  // Tombol marketplace: disembunyikan kalau produk tidak punya tautan marketplace
-  const tombolMarketplace = document.getElementById('detailMarket');
-  if (produk.marketplaceUrl) {
-    tombolMarketplace.href = produk.marketplaceUrl;
-  } else {
-    tombolMarketplace.hidden = true;
-  }
-
   // Semua sudah terisi, sekarang bagian detail boleh ditampilkan
   document.getElementById('productDetail').hidden = false;
 }

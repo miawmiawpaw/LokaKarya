@@ -116,7 +116,6 @@ LokaKarya
     ├── Kategori, nama, harga, deskripsi
     ├── Bahan, asal material ("Informasi belum tersedia" bila kosong), penjual
     ├── Beli via WhatsApp → kanal eksternal simulasi
-    ├── Cari di Tokopedia → toko penjual (tersembunyi: belum ada tautan toko)
     ├── Produk Lainnya (4 produk, kategori yang sama didahulukan; kartu sama dengan katalog)
     ├── Pesan "Produk tidak ditemukan" bila id salah/kosong
     └── Footer

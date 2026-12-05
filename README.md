@@ -96,7 +96,7 @@ LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScr
 - Hero dengan carousel 4 produk daur ulang pilihan yang berganti otomatis (berhenti saat disorot kursor, bisa digeser, dan dikendalikan dengan panah/titik).
 - Benefit cards.
 - Cuplikan 4 produk di beranda dan halaman katalog (`katalog.html`) berisi 10 produk simulasi dengan pencarian, urutan harga, filter kategori, Muat Lebih Banyak, tombol Beli via WhatsApp, dan tautan Lihat Detail Produk.
-- Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol Beli via WhatsApp, dan rekomendasi produk lainnya. Tombol toko marketplace tersembunyi selama `marketplaceUrl` kosong.
+- Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol Beli via WhatsApp, dan rekomendasi produk lainnya.
 - Halaman lokasi bank sampah (`lokasi.html`) berisi 4 lokasi simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, tombol "Setor ke sini" (tujuan form langsung terpilih), serta link rute Google Maps. Landing page menampilkan peta cuplikan dan 3 lokasi.
 - Form setor sampah yang dikirim lewat WhatsApp (nomor simulasi), dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah, dan tanggal di hari tutup ditolak.
 - Setelah dikirim muncul tautan cadangan ke WhatsApp; website tidak menyimpan data.
