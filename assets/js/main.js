@@ -1,18 +1,11 @@
 /**
  * LokaKarya — interaksi landing page (index.html).
- * Data berasal dari assets/js/data.js (LOKAKARYA_DATA), jadi data.js dimuat lebih dulu.
+ * Data berasal dari assets/js/data.js (LOKAKARYA_DATA), jadi data.js dan kartu.js dimuat lebih dulu.
  */
 
 // Ikon kecil untuk kartu lokasi
 const ICON_PIN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 const ICON_ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-
-// Jumlah produk yang ditambahkan setiap kali "Muat Lebih Banyak"
-const PRODUK_PER_MUAT = 4;
-
-// Pilihan katalog yang sedang aktif
-let kategoriAktif = 'Semua';
-let jumlahTampil = PRODUK_PER_MUAT;
 
 // Jalankan setelah seluruh HTML selesai dibaca browser
 document.addEventListener('DOMContentLoaded', function () {
@@ -24,17 +17,6 @@ document.addEventListener('DOMContentLoaded', function () {
   siapkanNavigasi();
   siapkanAnimasi();
 });
-
-// Tautan WhatsApp dengan pesan otomatis
-function buatLinkWhatsApp(pesan) {
-  const nomor = LOKAKARYA_DATA.meta.contact.whatsappNumber;
-  return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent(pesan);
-}
-
-// "Rp85.000" menjadi "Rp 85.000"
-function formatHarga(produk) {
-  return produk.priceFormatted.replace('Rp', 'Rp ');
-}
 
 /* ---------- Manfaat ---------- */
 function tampilkanManfaat() {
@@ -138,107 +120,31 @@ function siapkanCarousel() {
 }
 
 
-/* ---------- Katalog produk ---------- */
+/* ---------- Cuplikan katalog (versi lengkap: katalog.html) ---------- */
 function siapkanKatalog() {
-  const grid = document.getElementById('products');
   const wadahFilter = document.getElementById('productFilters');
 
-  // Pastikan elemen katalog tersedia
-  if (!grid || !wadahFilter) return;
-
   let chip = '';
-
   for (let i = 0; i < LOKAKARYA_DATA.categories.length; i++) {
     const nama = LOKAKARYA_DATA.categories[i].name;
-
-    chip += '<button type="button" class="chip" data-category="' +
-      nama + '" aria-pressed="' + (nama === 'Semua') + '">' +
-      nama + '</button>';
+    chip += '<button type="button" class="chip" data-category="' + nama + '" aria-pressed="' + (nama === 'Semua') + '">' + nama + '</button>';
   }
-
   wadahFilter.innerHTML = chip;
 
-  // Filter landing page diarahkan ke halaman katalog
+  // Filter di beranda membuka halaman katalog dengan kategori tersebut
   wadahFilter.addEventListener('click', function (event) {
     const diklik = event.target.closest('.chip');
-
     if (diklik) {
-      window.location.href =
-        'katalog.html?kategori=' +
-        encodeURIComponent(diklik.dataset.category);
+      window.location.href = 'katalog.html?kategori=' + encodeURIComponent(diklik.dataset.category);
     }
   });
 
-  // Tampilkan 4 produk saat landing page pertama dibuka
-  kategoriAktif = 'Semua';
-  jumlahTampil = 4;
-
-  tampilkanProduk();
-
-  document.getElementById('productStatus').textContent = '';
-}
-
-function pilihKategori(nama) {
-  kategoriAktif = nama;
-  jumlahTampil = PRODUK_PER_MUAT;
-  const semuaChip = document.querySelectorAll('#productFilters .chip');
-  for (let i = 0; i < semuaChip.length; i++) {
-    semuaChip[i].setAttribute('aria-pressed', semuaChip[i].dataset.category === nama);
-  }
-  tampilkanProduk();
-}
-
-function saringProduk(kategori) {
-  const hasil = [];
-  for (let i = 0; i < LOKAKARYA_DATA.products.length; i++) {
-    const p = LOKAKARYA_DATA.products[i];
-    if (kategori === 'Semua' || p.category === kategori) {
-      hasil.push(p);
-    }
-  }
-  return hasil;
-}
-
-function buatKartuKatalog(p) {
-  const linkDetail = 'produk.html?id=' + p.id;
-  return '<div class="col-6 col-lg-3"><article class="product-card">' +
-    '<a class="product-media" href="' + linkDetail + '" tabindex="-1" aria-hidden="true">' +
-    '<img src="' + p.image + '" alt="" loading="lazy" width="564" height="564"></a>' +
-    '<div class="product-info">' +
-    '<span class="tag">' + p.category + '</span>' +
-    '<h3><a href="' + linkDetail + '">' + p.name + '</a></h3>' +
-    '<p class="material">Bahan: ' + p.materials + '</p>' +
-    '<strong class="price">' + formatHarga(p) + '</strong>' +
-    '<a class="btn btn-wa" href="' + buatLinkWhatsApp(p.whatsappText) + '" target="_blank" rel="noopener">Beli via WhatsApp</a>' +
-    '<a class="link-market" href="' + linkDetail + '">Lihat Detail Produk</a>' +
-    '</div></article></div>';
-}
-
-function tampilkanProduk() {
-  const grid = document.getElementById('products');
-  const tombolMuat = document.getElementById('loadMore');
-  // Pembaca layar cukup mendengar ringkasan, bukan seluruh isi grid
-  const status = document.getElementById('productStatus');
-  const daftar = saringProduk(kategoriAktif);
-
-  if (daftar.length === 0) {
-    status.textContent = 'Belum ada produk pada kategori ' + kategoriAktif + '.';
-    grid.innerHTML = '<div class="col-12"><div class="empty-state">' +
-      '<p>Belum ada produk pada kategori ini.</p>' +
-      '<button type="button" class="btn btn-outline-primary" data-reset-products>Tampilkan semua produk</button>' +
-      '</div></div>';
-    tombolMuat.hidden = true;
-    return;
-  }
-
-  const banyak = Math.min(jumlahTampil, daftar.length);
+  // Beranda hanya menampilkan 4 produk pertama
   let html = '';
-  for (let i = 0; i < banyak; i++) {
-    html += buatKartuKatalog(daftar[i]);
+  for (let i = 0; i < LOKAKARYA_DATA.products.length && i < 4; i++) {
+    html += buatKartuKatalog(LOKAKARYA_DATA.products[i]);
   }
-  grid.innerHTML = html;
-  status.textContent = 'Menampilkan ' + banyak + ' dari ' + daftar.length + ' produk kategori ' + kategoriAktif + '.';
-  tombolMuat.hidden = jumlahTampil >= daftar.length;
+  document.getElementById('products').innerHTML = html;
 }
 
 /* ---------- Cuplikan bank sampah (versi lengkap: lokasi.html) ---------- */

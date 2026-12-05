@@ -95,7 +95,7 @@ LokaKarya dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, dan Vanilla JavaScr
 - Navbar melayang yang mengecil dan agak transparan saat di-scroll, dengan penanda menu aktif; di mobile menu hamburger tampil melayang di atas konten.
 - Hero dengan carousel 4 produk daur ulang pilihan yang berganti otomatis (berhenti saat disorot kursor, bisa digeser, dan dikendalikan dengan panah/titik).
 - Benefit cards.
-- Katalog 8 produk simulasi dengan filter kategori, tombol Beli via WhatsApp, tautan Lihat Detail Produk, dan tombol Muat Lebih Banyak.
+- Cuplikan 4 produk di beranda dan halaman katalog (`katalog.html`) berisi 8 produk simulasi dengan filter kategori, tombol Beli via WhatsApp, dan tautan Lihat Detail Produk.
 - Halaman detail produk (`produk.html?id=...`) berisi foto, harga, deskripsi, bahan, asal material, penjual, tombol Beli via WhatsApp, dan rekomendasi produk lainnya. Tombol toko marketplace tersembunyi selama `marketplaceUrl` kosong.
 - Halaman lokasi bank sampah (`lokasi.html`) berisi 4 lokasi simulasi dengan pencarian, filter material, kartu dan pin peta yang saling sinkron, tombol "Setor ke sini" (tujuan form langsung terpilih), serta link rute Google Maps. Landing page menampilkan peta cuplikan dan 3 lokasi.
 - Form setor sampah yang dikirim lewat WhatsApp (nomor simulasi), dengan validasi nama, WhatsApp, jenis sampah, tanggal, lokasi, dan metode setor; lokasi tujuan menyesuaikan jenis sampah, dan tanggal di hari tutup ditolak.
@@ -139,6 +139,9 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 - `produk.html` — halaman detail produk (satu file untuk semua produk, dipilih lewat `?id=`).
 - `assets/css/style.css` — design tokens, layout, komponen, dan responsive rules.
 - `assets/js/data.js` — data produk, manfaat, lokasi, dan konfigurasi kontak.
+- `katalog.html` — halaman katalog produk.
+- `assets/js/kartu.js` — kartu produk yang dipakai beranda dan katalog.
+- `assets/js/katalog.js` — filter dan daftar produk di halaman katalog.
 - `assets/js/main.js` — rendering dan interaksi Vanilla JavaScript untuk landing page.
 - `assets/js/produk.js` — mengisi halaman detail produk dari `data.js`.
 - `lokasi.html` — halaman direktori bank sampah.
@@ -149,7 +152,7 @@ Bootstrap dan Google Fonts dimuat melalui CDN sehingga koneksi internet diperluk
 
 ## Batasan Phase 1
 
-Belum tersedia backend, database, autentikasi, keranjang, checkout, pembayaran, atau halaman katalog terpisah. Form setor sampah tidak menyimpan data; isiannya diteruskan lewat WhatsApp ke nomor simulasi.
+Belum tersedia backend, database, autentikasi, keranjang, checkout, atau pembayaran. Form setor sampah tidak menyimpan data; isiannya diteruskan lewat WhatsApp ke nomor simulasi.
 
 ## Kredit Foto
 

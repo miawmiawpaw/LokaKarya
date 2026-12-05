@@ -19,7 +19,7 @@ LokaKarya
     ├── Header & Navigation
     │   ├── Logo LokaKarya → `#beranda`
     │   ├── Beranda → `#beranda`
-    │   ├── Katalog Produk → `#katalog-produk`
+    │   ├── Katalog Produk → `katalog.html`
     │   ├── Lokasi Bank Sampah → `lokasi.html`
     │   ├── Setor Sampah → `#form-setor`
     │   ├── Kontak → `#kontak`
@@ -29,7 +29,7 @@ LokaKarya
     │   ├── Label "Langkah kecil, dampak besar"
     │   ├── Headline utama
     │   ├── Deskripsi platform
-    │   ├── CTA Jelajahi Produk → `#katalog-produk`
+    │   ├── CTA Jelajahi Produk → `katalog.html`
     │   ├── CTA Cari Bank Sampah → `lokasi.html`
     │   ├── Label data simulasi
     │   └── Carousel 4 produk pilihan (ganti otomatis tiap 4 detik)
@@ -42,22 +42,11 @@ LokaKarya
     │   ├── Bank Sampah Lebih Dekat
     │   └── Dukung Usaha Lokal
     │
-    ├── Katalog Produk (`#katalog-produk`)
+    ├── Cuplikan Katalog (`#katalog-produk`)
     │   ├── Judul dan deskripsi katalog
-    │   ├── Filter Semua
-    │   ├── Filter Plastik
-    │   ├── Filter Kertas/Kardus
-    │   ├── Filter Tekstil/Kain
-    │   ├── Grid kartu produk simulasi (8 produk, tampil 4 per muatan)
-    │   │   ├── Gambar produk
-    │   │   ├── Badge kategori
-    │   │   ├── Nama produk
-    │   │   ├── Bahan
-    │   │   ├── Harga simulasi
-    │   │   ├── Beli via WhatsApp → kanal eksternal simulasi
-    │   │   └── Lihat Detail Produk → produk.html?id=<id produk>
-    │   ├── Muat Lebih Banyak
-    │   └── Empty state + tombol tampilkan semua produk
+    │   ├── Filter kategori → `katalog.html?kategori=`
+    │   ├── 4 kartu produk
+    │   └── Muat Lebih Banyak → `katalog.html`
     │
     ├── Cuplikan Lokasi Bank Sampah (`#lokasi-bank-sampah`)
     │   ├── Peta cuplikan + 3 lokasi simulasi
@@ -84,7 +73,7 @@ LokaKarya
     │
     └── Footer (`#kontak`)
         ├── Tentang LokaKarya
-        ├── Tautan Katalog Produk → `#katalog-produk`
+        ├── Tautan Katalog Produk → `katalog.html`
         ├── Tautan Lokasi Bank Sampah → `lokasi.html`
         ├── Tautan Setor Sampah → `#form-setor`
         ├── Email simulasi
@@ -92,6 +81,16 @@ LokaKarya
         ├── Media sosial simulasi
         ├── Hak cipta
         └── Label data simulasi untuk praktikum
+
+LokaKarya
+└── Katalog Produk (`katalog.html`)
+    ├── Header (menu Katalog Produk aktif)
+    ├── Judul halaman
+    ├── Filter kategori (Semua, Plastik, Kertas/Kardus, Tekstil/Kain)
+    ├── Jumlah produk dan grid 8 produk simulasi
+    │   └── Foto, kategori, nama, bahan, harga, Beli via WhatsApp, Lihat Detail Produk
+    ├── Muat Lebih Banyak (muncul bila produk lebih dari 8)
+    └── Footer
 
 LokaKarya
 └── Lokasi Bank Sampah (`lokasi.html`)
@@ -106,8 +105,8 @@ LokaKarya
 
 LokaKarya
 └── Detail Produk (`produk.html?id=<id produk>`, mis. `produk.html?id=prod-1`)
-    ├── Dibuka dari: nama/foto kartu produk di katalog landing page
-    ├── Header (menu Katalog Produk aktif, tautan → `index.html#...`)
+    ├── Dibuka dari: nama/foto kartu produk di beranda atau katalog
+    ├── Header (menu Katalog Produk aktif, tautan → `katalog.html`)
     ├── Breadcrumb: Beranda / Katalog Produk / <nama produk>
     ├── Foto produk
     ├── Kategori, nama, harga, deskripsi
@@ -125,6 +124,7 @@ LokaKarya
 LokaKarya
 ├── index.html
 ├── produk.html
+├── katalog.html
 ├── lokasi.html
 ├── assets/
 │   ├── css/
@@ -132,6 +132,8 @@ LokaKarya
 │   ├── js/
 │   │   ├── data.js
 │   │   ├── main.js
+│   │   ├── kartu.js
+│   │   ├── katalog.js
 │   │   ├── lokasi.js
 │   │   ├── produk.js
 │   │   └── navbar.js
@@ -160,7 +162,7 @@ assets/js/data.js
 assets/js/main.js
     ├── render hero carousel
     ├── render benefits
-    ├── render & filter products (+ muat lebih banyak)
+    ├── render cuplikan 4 produk
     ├── render cuplikan lokasi
     ├── filter destination by waste type
     ├── validate deposit form
@@ -181,6 +183,8 @@ assets/js/produk.js
             ↓
 produk.html
 ```
+
+`assets/js/katalog.js` menyaring dan menampilkan produk di `katalog.html`; `assets/js/kartu.js` membuat kartu produknya.
 
 `assets/js/lokasi.js` membaca `dropPoints` dari `data.js` untuk mengisi daftar, pin, dan kartu info di `lokasi.html`.
 
@@ -231,7 +235,6 @@ Fase berikutnya **tidak otomatis berarti** checkout, pembayaran, atau transaksi 
 
 ## Halaman dan Fitur yang Belum Tersedia
 
-- Halaman katalog produk terpisah.
 - Halaman login dan registrasi.
 - Dashboard UMKM.
 - Dashboard admin.
