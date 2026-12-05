@@ -114,6 +114,15 @@ Alur pengguna: belanja produk, mencari bank sampah, dan setor sampah. Sumber: [F
 
 ![Flowchart LokaKarya](docs/Flowchart%20LokaKarya.png)
 
+## Tampilan Website
+
+| Halaman | Desktop | HP |
+|---|---|---|
+| Beranda | [Lihat](docs/screenshot/beranda-desktop.jpg) | [Lihat](docs/screenshot/beranda-mobile.jpg) |
+| Katalog Produk | [Lihat](docs/screenshot/katalog-desktop.jpg) | [Lihat](docs/screenshot/katalog-mobile.jpg) |
+| Detail Produk | [Lihat](docs/screenshot/detail-produk-desktop.jpg) | [Lihat](docs/screenshot/detail-produk-mobile.jpg) |
+| Lokasi Bank Sampah | [Lihat](docs/screenshot/lokasi-desktop.jpg) | [Lihat](docs/screenshot/lokasi-mobile.jpg) |
+
 ## Design Reference
 
 - [Figma Mockup](https://www.figma.com/design/PoGctK8bkFvyKu710ViZau/Desain-Web?node-id=125-163)
