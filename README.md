@@ -123,6 +123,10 @@ Alur pengguna: belanja produk, mencari bank sampah, dan setor sampah. Sumber: [F
 | Detail Produk | [Lihat](docs/screenshot/detail-produk-desktop.jpg) | [Lihat](docs/screenshot/detail-produk-mobile.jpg) |
 | Lokasi Bank Sampah | [Lihat](docs/screenshot/lokasi-desktop.jpg) | [Lihat](docs/screenshot/lokasi-mobile.jpg) |
 
+## Hasil Uji Coba
+
+42 skenario uji coba, semuanya berhasil: [testing.md](testing.md)
+
 ## Design Reference
 
 - [Figma Mockup](https://www.figma.com/design/PoGctK8bkFvyKu710ViZau/Desain-Web?node-id=125-163)
