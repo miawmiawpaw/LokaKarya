@@ -158,8 +158,8 @@ Belum tersedia backend, database, autentikasi, keranjang, checkout, atau pembaya
 
 Foto produk dari [Pexels](https://www.pexels.com/license/) (Pexels License), hanya sebagai ilustrasi dan bukan foto mitra LokaKarya:
 
-- `clutch-anyam-kemasan.jpg` — Yusuf Çelik
-- `kotak-simpan-kardus.png` — Mediamodifier (diberi ruang tambahan agar persegi)
+- `clutch-anyam-kemasan.webp` — Yusuf Çelik
+- `kotak-simpan-kardus.webp` — Mediamodifier (diberi ruang tambahan agar persegi)
 
 Foto dari [Unsplash](https://unsplash.com) (Unsplash License), hanya sebagai ilustrasi dan bukan foto mitra LokaKarya:
 

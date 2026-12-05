@@ -1,5 +1,5 @@
 /**
- * LokaKarya — kartu produk yang dipakai bersama oleh index.html dan katalog.html.
+ * LokaKarya — kartu produk yang dipakai bersama oleh index.html, katalog.html, dan produk.html.
  */
 
 // Tautan WhatsApp dengan pesan otomatis

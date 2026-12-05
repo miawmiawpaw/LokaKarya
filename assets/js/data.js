@@ -65,7 +65,7 @@ const LOKAKARYA_DATA = {
       price: 85000,
       priceFormatted: "Rp85.000",
       sellerName: "Karya Siklus Nusantara (Simulasi)",
-      image: "assets/img/products/tas-anyam-kemasan-removebg-preview.png",
+      image: "assets/img/products/tas-anyam-kemasan.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Tas Anyam Plastik (Rp85.000).",
       marketplaceUrl: ""
     },
@@ -79,7 +79,7 @@ const LOKAKARYA_DATA = {
       price: 25000,
       priceFormatted: "Rp25.000",
       sellerName: "Hijau Lestari Craft (Simulasi)",
-      image: "assets/img/products/pot-botol-gantung-removebg-preview.png",
+      image: "assets/img/products/pot-botol-gantung.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Pot Botol Gantung (Rp25.000).",
       marketplaceUrl: ""
     },
@@ -93,7 +93,7 @@ const LOKAKARYA_DATA = {
       price: 35000,
       priceFormatted: "Rp35.000",
       sellerName: "Kertas Baru Studio (Simulasi)",
-      image: "assets/img/products/buku-catatan-daur-removebg-preview.png",
+      image: "assets/img/products/buku-catatan-daur.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Buku Catatan Daur (Rp35.000).",
       marketplaceUrl: ""
     },
@@ -107,7 +107,7 @@ const LOKAKARYA_DATA = {
       price: 45000,
       priceFormatted: "Rp45.000",
       sellerName: "Kardus Kreatif UMKM (Simulasi)",
-      image: "assets/img/products/organizer-meja-removebg-preview.png",
+      image: "assets/img/products/organizer-meja.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Organizer Meja (Rp45.000).",
       marketplaceUrl: ""
     },
@@ -121,7 +121,7 @@ const LOKAKARYA_DATA = {
       price: 40000,
       priceFormatted: "Rp40.000",
       sellerName: "Perca Harapan Bunda (Simulasi)",
-      image: "assets/img/products/dompet-perca-removebg-preview.png",
+      image: "assets/img/products/dompet-perca.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Dompet Perca (Rp40.000).",
       marketplaceUrl: ""
     },
@@ -135,7 +135,7 @@ const LOKAKARYA_DATA = {
       price: 55000,
       priceFormatted: "Rp55.000",
       sellerName: "Perca Mandiri (Simulasi)",
-      image: "assets/img/products/keset-kain-rajut-removebg-preview.png",
+      image: "assets/img/products/keset-kain-rajut.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Keset Kain Perca (Rp55.000).",
       marketplaceUrl: ""
     },
@@ -149,7 +149,7 @@ const LOKAKARYA_DATA = {
       price: 65000,
       priceFormatted: "Rp65.000",
       sellerName: "Anyam Sejahtera (Simulasi)",
-      image: "assets/img/products/keranjang-serbaguna-removebg-preview.png",
+      image: "assets/img/products/keranjang-serbaguna.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Keranjang Serbaguna (Rp65.000).",
       marketplaceUrl: ""
     },
@@ -163,7 +163,7 @@ const LOKAKARYA_DATA = {
       price: 60000,
       priceFormatted: "Rp60.000",
       sellerName: "Tenun & Perca Lokal (Simulasi)",
-      image: "assets/img/products/sarung-bantal-perca.jpg",
+      image: "assets/img/products/sarung-bantal-perca.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Sarung Bantal Perca (Rp60.000).",
       marketplaceUrl: ""
     },
@@ -177,7 +177,7 @@ const LOKAKARYA_DATA = {
       price: 70000,
       priceFormatted: "Rp70.000",
       sellerName: "Anyam Sejahtera (Simulasi)",
-      image: "assets/img/products/clutch-anyam-kemasan.jpg",
+      image: "assets/img/products/clutch-anyam-kemasan.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Clutch Anyam Kemasan (Rp70.000).",
       marketplaceUrl: ""
     },
@@ -191,7 +191,7 @@ const LOKAKARYA_DATA = {
       price: 30000,
       priceFormatted: "Rp30.000",
       sellerName: "Kardus Kreatif UMKM (Simulasi)",
-      image: "assets/img/products/kotak-simpan-kardus.png",
+      image: "assets/img/products/kotak-simpan-kardus.webp",
       whatsappText: "Halo UMKM LokaKarya (Simulasi), saya tertarik membeli Kotak Simpan Kardus (Rp30.000).",
       marketplaceUrl: ""
     }

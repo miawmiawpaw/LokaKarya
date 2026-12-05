@@ -404,7 +404,7 @@ a {
     font-weight: 600
 }
 
-.hero-caption h3 {
+.hero-caption .hero-title {
     color: #fff;
     font-size: 1.25rem;
     font-weight: 700;
@@ -601,7 +601,7 @@ a {
 }
 
 .chip {
-    min-height: 32px;
+    min-height: 44px;
     padding: 5px 14px;
     border-radius: var(--r-pill);
     border: 1px solid var(--soft-green);
@@ -1401,7 +1401,7 @@ a.product-media {
 }
 
 /* ---------- Responsif ---------- */
-@media (max-width: 1199.98px) {
+@media (max-width: 991.98px) {
     .nav-panel {
         border-radius: var(--r-lg)
     }
@@ -1481,7 +1481,7 @@ a.product-media {
         bottom: 58px
     }
 
-    .hero-caption h3 {
+    .hero-caption .hero-title {
         font-size: 1.0625rem
     }
 
@@ -1797,17 +1797,19 @@ a.product-media {
     padding-top: 120px
 }
 
-@media (min-width: 1200px) {
-    .nav-links .nav-link {
-        padding-inline: 16px
-    }
-
+@media (min-width: 992px) {
     .nav-links .nav-link img {
         display: none
     }
 }
 
-@media (max-width: 1199.98px) {
+@media (min-width: 1200px) {
+    .nav-links .nav-link {
+        padding-inline: 16px
+    }
+}
+
+@media (max-width: 991.98px) {
     .nav-panel {
         position: relative
     }
@@ -1948,5 +1950,16 @@ a.product-media {
 
     .link-market {
         margin-top: 0
+    }
+}
+
+/* Judul banner: beri jarak ke paragraf, judul katalog tidak dipatah */
+.page-hero h1 {
+    margin-bottom: 12px
+}
+
+@media (min-width: 768px) {
+    #katalog-title {
+        max-width: none
     }
 }

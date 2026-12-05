@@ -61,7 +61,7 @@ function siapkanCarousel() {
       '<img src="' + p.image + '" alt="' + p.name + ' dari ' + p.materials.toLowerCase() + '" width="564" height="564" decoding="async"' + (pertama ? ' fetchpriority="high"' : '') + '>' +
       '<div class="hero-caption"><div>' +
       '<span class="tag">' + p.category + '</span>' +
-      '<h3>' + p.name + '</h3>' +
+      '<p class="hero-title">' + p.name + '</p>' +
       '<span class="hero-price">' + formatHarga(p) + '</span>' +
       '</div>' +
       '<a href="produk.html?id=' + p.id + '">Lihat produk</a>' +
@@ -356,6 +356,8 @@ function siapkanNavigasi() {
         pengamat.observe(bagian);
       }
     }
+    // Form setor tidak punya menu sendiri: diamati supaya sorotan menu lain dilepas
+    pengamat.observe(document.getElementById('form-setor'));
     window.addEventListener('scroll', perbaruiMenu, { passive: true });
   }
   tandaiMenu('beranda');

@@ -7,7 +7,7 @@
  *   produk.html?id=prod-5   → menampilkan Dompet Perca
  *
  * Data produk diambil dari assets/js/data.js (variabel LOKAKARYA_DATA),
- * jadi data.js harus dimuat SEBELUM file ini di produk.html.
+ * jadi data.js dan kartu.js harus dimuat SEBELUM file ini di produk.html.
  */
 
 // Jumlah produk yang ditampilkan di bagian "Produk Lainnya".
@@ -53,22 +53,6 @@ function cariProdukById(id) {
   }
 
   return null;
-}
-
-/**
- * Membuat tautan WhatsApp yang sudah berisi pesan otomatis.
- * encodeURIComponent mengubah spasi dan simbol agar aman dipakai di alamat.
- */
-function buatLinkWhatsApp(pesan) {
-  const nomor = LOKAKARYA_DATA.meta.contact.whatsappNumber;
-  return 'https://wa.me/' + nomor + '?text=' + encodeURIComponent(pesan);
-}
-
-/**
- * Mengubah "Rp85.000" menjadi "Rp 85.000" supaya sama dengan tampilan katalog.
- */
-function formatHarga(produk) {
-  return produk.priceFormatted.replace('Rp', 'Rp ');
 }
 
 /**
@@ -152,31 +136,6 @@ function pilihRekomendasi(produk) {
 }
 
 /**
- * Membuat HTML satu kartu produk. Bentuknya sama dengan kartu di katalog (index.html).
- */
-function buatKartuProduk(p) {
-  const linkDetail = 'produk.html?id=' + p.id;
-
-  let html = '<div class="col-6 col-lg-3">';
-  html += '<article class="product-card">';
-  // Foto juga bisa diklik, tapi dilewati keyboard (tabindex -1) karena nama produk sudah jadi tautan
-  html += '<a class="product-media" href="' + linkDetail + '" tabindex="-1" aria-hidden="true">';
-  html += '<img src="' + p.image + '" alt="" loading="lazy" width="564" height="564">';
-  html += '</a>';
-  html += '<div class="product-info">';
-  html += '<span class="tag">' + p.category + '</span>';
-  html += '<h3><a href="' + linkDetail + '">' + p.name + '</a></h3>';
-  html += '<p class="material">Bahan: ' + p.materials + '</p>';
-  html += '<strong class="price">' + formatHarga(p) + '</strong>';
-  html += '<a class="btn btn-wa" href="' + linkDetail + '">Lihat Detail</a>';
-  html += '</div>';
-  html += '</article>';
-  html += '</div>';
-
-  return html;
-}
-
-/**
  * Mengisi bagian "Produk Lainnya".
  */
 function tampilkanRekomendasi(produk) {
@@ -187,7 +146,7 @@ function tampilkanRekomendasi(produk) {
 
   let html = '';
   for (let i = 0; i < rekomendasi.length; i++) {
-    html += buatKartuProduk(rekomendasi[i]);
+    html += buatKartuKatalog(rekomendasi[i]);
   }
 
   document.getElementById('recommendations').innerHTML = html;

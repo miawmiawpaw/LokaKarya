@@ -46,7 +46,7 @@ LokaKarya
     │   ├── Judul dan deskripsi katalog
     │   ├── Filter kategori → `katalog.html?kategori=`
     │   ├── 4 kartu produk
-    │   └── Muat Lebih Banyak → `katalog.html`
+    │   └── Lihat Semua Produk → `katalog.html`
     │
     ├── Cuplikan Lokasi Bank Sampah (`#lokasi-bank-sampah`)
     │   ├── Peta cuplikan + 3 lokasi simulasi

@@ -46,6 +46,18 @@ document.addEventListener('DOMContentLoaded', function () {
     tampilkanProduk();
   });
 
+  // Tombol reset muncul saat tidak ada hasil
+  document.getElementById('products').addEventListener('click', function (event) {
+    if (event.target.closest('[data-reset]')) {
+      kategoriAktif = 'Semua';
+      kataCari = '';
+      jumlahTampil = PRODUK_PER_MUAT;
+      document.getElementById('productSearch').value = '';
+      tampilkanProduk();
+      document.getElementById('productSearch').focus();
+    }
+  });
+
   document.getElementById('loadMore').addEventListener('click', function () {
     jumlahTampil += PRODUK_PER_MUAT;
     tampilkanProduk();
@@ -91,7 +103,7 @@ function tampilkanProduk() {
     html += buatKartuKatalog(daftar[i]);
   }
   if (daftar.length === 0) {
-    html = '<div class="col-12"><div class="empty-state"><p>Produk tidak ditemukan. Coba kata atau kategori lain.</p></div></div>';
+    html = '<div class="col-12"><div class="empty-state"><p>Produk tidak ditemukan. Coba kata atau kategori lain.</p><button type="button" class="btn btn-outline-primary" data-reset>Hapus pencarian &amp; filter</button></div></div>';
   }
   document.getElementById('products').innerHTML = html;
 
